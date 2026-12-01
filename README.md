@@ -2,52 +2,50 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/EXPERIMENT-05-2563EB?style=for-the-badge" alt="Experiment 05"/>
-  <img src="https://img.shields.io/badge/DOMAIN-SMART%20PUBLIC%20TRANSPORT-0F766E?style=for-the-badge" alt="Smart public transport"/>
+  <img src="https://img.shields.io/badge/DOMAIN-SMART%20TRAFFIC-0F766E?style=for-the-badge" alt="Smart traffic"/>
   <img src="https://img.shields.io/badge/FOCUS-PROMPT%20CHAINING-7C3AED?style=for-the-badge" alt="Prompt chaining"/>
 </p>
 
 <p align="center">
-  **Engineering project:** SmartBus — Demand-Aware Bus Dispatch Decision Support<br/>
+  **Mini project:** AI-Assisted Smart Traffic Signal Timing Simulator<br/>
   Problem → Requirements → Architecture → Algorithm → Flowchart → Python Code → Testing → Documentation
 </p>
 
 ## 1. Aim
 
-To solve an engineering problem from a mini project or final-year project by dividing it into smaller stages and using a sequence of connected prompts. This experiment demonstrates prompt chaining and evaluates how structured prompts can improve the quality, accuracy, depth and usefulness of AI-assisted engineering work.
+To solve an engineering problem from a mini project or final-year project through multiple connected prompts. This experiment demonstrates prompt chaining: the output of one prompt is reviewed and used as the input to the next prompt, taking a project from problem definition to a tested prototype and documentation.
 
-## 2. Selected Engineering Project
+## 2. Selected Engineering Problem
 
-**Project title:** SmartBus — Demand-Aware Bus Dispatch Decision Support System  
-**Domain:** Public transportation / smart city systems
+**Project title:** AI-Assisted Smart Traffic Signal Timing Simulator  
+**Domain:** Intelligent transportation systems
 
-**Scenario:** Help a transport control-room officer identify routes where additional bus capacity may need review by analysing passenger requests, waiting passenger count, current bus occupancy and bus capacity.
+**Scenario:** At a four-way road intersection, traffic queues may differ between North, South, East and West approaches. A fixed signal duration may not respond well to changing queue lengths. This mini-project develops a simple decision-support simulator that uses supplied vehicle counts to recommend which approach should receive the next green signal and for how long.
 
-This is a decision-support prototype. It does not automatically dispatch a real bus, replace an existing timetable or connect to live MTC/GPS systems. A transport officer must review and approve any real-world action.
+**Project boundary:** This is a classroom simulation using manually entered or synthetic vehicle counts. It is not connected to cameras, sensors, a city traffic-control network or real traffic lights. It must not control real road infrastructure.
 
 ## 3. Problem Statement
 
-Public transport demand can change during the day. A bus may become crowded while passengers continue waiting at a stop. If control-room staff do not receive a clear summary of waiting demand and current occupancy, it may be difficult to identify where additional capacity should be considered.
+At a road intersection, vehicle queues can build up unevenly across different approaches. If every approach receives the same fixed green duration regardless of the number of waiting vehicles, some approaches may remain congested while another approach has little traffic.
 
-The proposed SmartBus prototype uses supplied passenger-demand and bus-occupancy data to calculate a transparent priority score and recommend whether an officer should review the need for additional service.
-
-### Proposed solution
-
-Create a small decision-support module that accepts route-level demand information, calculates occupancy percentage and a priority score, and returns a recommendation with a reason for the officer to review.
+The proposed prototype accepts the number of waiting vehicles on each approach, identifies the approach with the largest queue and calculates a suggested green duration using a transparent rule. The result is a simulation recommendation for learning and demonstration.
 
 ## 4. Objectives
 
-1. Convert a broad engineering problem into smaller, manageable tasks.
-2. Design a connected prompt chain for each development stage.
-3. Produce functional requirements and a high-level architecture.
-4. Develop a transparent algorithm and flowchart.
-5. Generate a simple Python prototype from the design.
-6. Test normal, high-demand and invalid-input cases.
-7. Document limitations, assumptions and future improvements.
-8. Compare naïve and improved prompts using a consistent evaluation rubric.
+1. Understand and define an engineering problem.
+2. Convert the problem into functional and non-functional requirements.
+3. Design a modular system architecture.
+4. Develop a clear algorithm and flowchart.
+5. Generate a Python prototype from the approved design.
+6. Test normal, boundary and invalid inputs.
+7. Document the implementation, test cases, assumptions and limitations.
+8. Demonstrate how prompt chaining maintains continuity between development stages.
 
-## 5. Prompt Chaining — Concept
+## 5. What Is Prompt Chaining?
 
-Prompt chaining is a technique in which the output of one prompt becomes the input or context for the next prompt. Instead of asking an AI tool to complete a large project in one instruction, the task is divided into smaller stages. Each stage should check and refine the previous stage before continuing.
+Prompt chaining is a prompt engineering technique in which a complex task is divided into smaller tasks. The output of one prompt becomes the context or input for the next prompt.
+
+Instead of asking an AI tool to design and code an entire system in one instruction, we guide it through connected stages. Each stage is reviewed before continuing. If a later stage exposes a mistake, the earlier design or requirement is corrected.
 
 ## 6. Prompt Chain Workflow
 
@@ -57,218 +55,207 @@ flowchart TD
  B --> C["3. System architecture"]
  C --> D["4. Algorithm design"]
  D --> E["5. Flowchart"]
- E --> F["6. Python prototype"]
+ E --> F["6. Python implementation"]
  F --> G["7. Testing and validation"]
- G --> H["8. Technical documentation"]
- H --> I["Final review and refinement"]
- G -->|Defects found| F
+ G --> H["8. Documentation"]
+ H --> I["Final review"]
+ G -->|Defect found| D
 ~~~
 
-**Chain rule:** Do not move to the next stage until the current stage has been reviewed. If testing finds a defect, return to the code or design stage and update the affected artefact.
+**How to use the chain:** Run Prompt 1 first. Review its result. Paste the approved result into Prompt 2 where indicated. Continue this process through Prompt 8. Do not assume an AI-generated answer is correct without checking it.
 
-## 7. Base Prompt (Naïve Prompt)
+## 7. Baseline Prompt
 
-> Design an AI-based smart bus system that helps reduce crowding and improve public transportation.
+~~~text
+Design a smart traffic signal system that reduces traffic congestion
+at a four-way road intersection. Explain the system and provide
+a simple implementation.
+~~~
 
-This baseline prompt does not define input data, system boundaries, user roles, decision logic, safety constraints or expected output format. The AI may return a broad idea instead of an implementable design.
+**Purpose:** This is the baseline for comparison. It is intentionally broad and does not specify inputs, constraints, calculation rules, output format or validation requirements.
 
 ## 8. Improved Prompt Chain
 
-Use the following prompts sequentially in the same AI conversation. After each stage, review the output and paste the approved result into the next prompt where indicated.
-
 ### Prompt 1 — Problem Definition
-**Technique:** Context-rich / role prompting
+**Technique:** Role-based and context-rich prompting
 
 ~~~text
-Act as a systems analyst for a public transportation engineering project.
+Act as an engineering analyst working on an undergraduate
+intelligent transportation mini-project.
 
-Project: SmartBus — Demand-Aware Bus Dispatch Decision Support.
+Project: AI-Assisted Smart Traffic Signal Timing Simulator.
 
-A transport control-room officer needs help identifying routes where
-waiting passengers and current bus occupancy suggest that additional
-capacity may need review.
+Scenario:
+A four-way intersection has North, South, East and West approaches.
+The number of waiting vehicles can differ on each approach.
+A traffic operator needs a simple simulator that recommends which
+approach should receive the next green signal.
 
 Define:
-1. The problem in clear engineering terms.
-2. Target users and stakeholders.
-3. Inputs available to the prototype.
-4. Expected outputs.
-5. Project scope and exclusions.
-6. Assumptions and risks.
+1. The engineering problem.
+2. Stakeholders and intended users.
+3. Inputs and expected outputs.
+4. Project scope and exclusions.
+5. Assumptions, risks and limitations.
 
 Constraints:
-- This is a decision-support tool, not an automatic dispatch system.
-- Do not claim access to live GPS, ticketing or passenger-counter data.
-- Use synthetic sample data for the prototype.
-- Keep the explanation suitable for an undergraduate project.
+- Use manually entered or synthetic vehicle counts.
+- This is a simulator, not a real traffic-control system.
+- Do not claim camera, sensor or live traffic integration.
+- Write clearly for an undergraduate project.
 
 Return a structured problem definition.
 ~~~
 
-**Stage output:** A control-room decision-support prototype that analyses route-level waiting passenger count, bus occupancy and capacity to highlight routes that may require officer review. It uses supplied or simulated data and does not dispatch vehicles.
+**Reviewed stage output:** Build a four-way intersection simulator. The input is the waiting-vehicle count for each approach. The output is the approach with the largest queue and a suggested green duration. The prototype does not operate real signals.
 
 ### Prompt 2 — Requirement Analysis
-**Technique:** Structured-output / constraint-based prompting
+**Technique:** Structured-output and constraint-based prompting
 
 ~~~text
-Continue from the approved SmartBus problem definition below:
+Continue from this approved problem definition:
 [Paste the reviewed output from Prompt 1]
 
-Prepare a requirement specification containing:
-1. Functional requirements with IDs (FR-01, FR-02...).
-2. Non-functional requirements (NFR-01, NFR-02...).
-3. Input data fields with type and example.
-4. Output fields with type and example.
-5. Validation rules.
-6. User roles and permissions.
-7. Acceptance criteria.
+Prepare a requirements specification for the traffic signal simulator.
 
-Separate requirements from optional future features.
-Do not add live integrations that are not part of this prototype.
-Return Markdown tables.
+Include:
+1. Functional requirements with IDs FR-01, FR-02...
+2. Non-functional requirements with IDs NFR-01, NFR-02...
+3. Input fields, data types and examples.
+4. Output fields and examples.
+5. Input validation rules.
+6. Acceptance criteria.
+
+The four approaches are North, South, East and West.
+Vehicle counts must be whole numbers from 0 to 100.
+Do not add live hardware or external integrations.
+Return clear Markdown tables.
 ~~~
 
-**Stage output — requirements summary:**
+**Reviewed stage output — requirements:**
 
-| ID | Requirement | Acceptance condition |
+| ID | Requirement | Acceptance criteria |
 |---|---|---|
-| FR-01 | Accept route ID and passenger demand | Valid route identifier is present |
-| FR-02 | Accept waiting passenger count | Count is a non-negative integer |
-| FR-03 | Accept bus occupancy and capacity | Capacity is positive; occupancy is between zero and capacity |
-| FR-04 | Calculate occupancy percentage | Result matches occupancy / capacity × 100 |
-| FR-05 | Calculate priority score | Score is reproducible from documented inputs |
-| FR-06 | Produce an officer-review recommendation | Recommendation includes a reason |
-| NFR-01 | Explainability | Display score factors and decision reason |
-| NFR-02 | Input safety | Reject invalid or impossible values |
-| NFR-03 | Human oversight | Never issue an automatic dispatch command |
+| FR-01 | Accept vehicle counts for four approaches | Four values are provided |
+| FR-02 | Validate counts | Each count is an integer from 0 to 100 |
+| FR-03 | Identify the longest queue | Highest vehicle count is selected |
+| FR-04 | Calculate green duration | Duration follows the approved formula |
+| FR-05 | Explain recommendation | Output includes selected approach and reason |
+| NFR-01 | Usability | Output is readable and clearly labelled |
+| NFR-02 | Reliability | Invalid inputs are rejected |
+| NFR-03 | Safety boundary | Prototype never controls physical traffic signals |
 
 ### Prompt 3 — System Architecture
 **Technique:** Step-by-step decomposition
 
 ~~~text
-Using the approved SmartBus requirements below:
-[Paste the reviewed output from Prompt 2]
+Using the approved problem definition and requirements:
+[Paste the reviewed outputs from Prompts 1 and 2]
 
-Design a simple modular architecture for an undergraduate Python prototype.
+Design a modular architecture for a small Python traffic signal simulator.
 
 Include:
-1. Input/data layer.
-2. Validation layer.
-3. Demand analysis module.
-4. Priority calculation module.
-5. Recommendation module.
-6. Officer review/output layer.
-7. Data flow between modules.
-8. Suggested folder structure.
+1. Input module.
+2. Validation module.
+3. Queue analysis module.
+4. Green-time calculation module.
+5. Recommendation/output module.
+6. Data flow between modules.
+7. Suggested project folder structure.
 
-For each module, state its responsibility and input/output.
-Do not claim that a database, mobile app, GPS device or live API already exists.
+For each module, explain its responsibility, input and output.
+Keep the design suitable for a beginner Python project.
+Do not add sensors, cameras, databases or live integrations.
 ~~~
 
-**Stage output — architecture:**
+**Reviewed stage output — architecture:**
 
 ~~~mermaid
 flowchart LR
- A["Synthetic route data"] --> B["Input validation"]
- B --> C["Demand analysis"]
- C --> D["Priority calculation"]
- D --> E["Recommendation engine"]
- E --> F["Officer review"]
- F --> G["Approve / reject / request more data"]
+ A["Vehicle count input"] --> B["Input validation"]
+ B --> C["Queue analysis"]
+ C --> D["Green-time calculation"]
+ D --> E["Recommendation output"]
+ E --> F["Simulation display"]
 ~~~
 
 | Module | Responsibility |
 |---|---|
-| Input layer | Receives route, waiting count, occupancy and capacity |
-| Validation | Checks types and allowed ranges |
-| Demand analysis | Calculates occupancy percentage |
-| Priority calculation | Calculates a documented score |
-| Recommendation | Produces a review suggestion and reason |
-| Officer review | Human decision; no automatic dispatch |
+| Input | Receives North, South, East and West vehicle counts |
+| Validation | Checks integer type and allowed range |
+| Queue analysis | Finds the approach with the largest queue |
+| Timing | Calculates suggested green duration |
+| Output | Displays approach, duration and explanation |
 
 ### Prompt 4 — Algorithm Design
-**Technique:** Reasoning / decomposition prompting
+**Technique:** Reasoning and decomposition prompting
 
 ~~~text
-Based on the approved SmartBus architecture and requirements:
+Based on the approved requirements and architecture:
 [Paste the reviewed outputs from Prompts 2 and 3]
 
-Design a deterministic algorithm for a prototype.
+Design a deterministic algorithm for the traffic signal simulator.
 
-Inputs:
-- route_id
-- waiting_passengers
-- current_occupancy
-- bus_capacity
+Input:
+- A mapping of North, South, East and West to waiting vehicle counts.
 
-Use these transparent rules:
-- occupancy_percent = current_occupancy / bus_capacity * 100
-- waiting_pressure = min(waiting_passengers / 40, 1) * 100
-- priority_score = 0.6 * occupancy_percent + 0.4 * waiting_pressure
-- Recommend OFFICER_REVIEW when priority_score >= 70
-- Otherwise recommend NORMAL_MONITORING
+Rules:
+1. Each count must be an integer from 0 to 100.
+2. Select the approach with the highest vehicle count.
+3. If multiple approaches have the same highest count,
+   use this fixed tie order: North, South, East, West.
+4. Suggested green duration in seconds:
+   green_seconds = min(10 + 2 * highest_queue, 50)
+5. If all counts are zero, select the first approach in the tie
+   order and return the minimum 10-second duration.
 
-Validate that:
-- counts are non-negative integers
-- bus_capacity is greater than zero
-- current_occupancy does not exceed bus_capacity
-- route_id is not blank
-
-Explain each step, formula, threshold and limitation.
-Do not describe the threshold as scientifically validated.
+Explain the steps, tie handling, formula and limitations.
+Do not describe the result as a validated real-world traffic policy.
 ~~~
 
-**Stage output — algorithm:**
+**Reviewed stage output — algorithm:**
 
-1. Read route ID, waiting passengers, current occupancy and bus capacity.
-2. Validate that route ID is present and numeric values are valid.
-3. Calculate occupancy percentage.
-4. Calculate waiting pressure, capped at 100.
-5. Calculate priority score using the specified weighted formula.
-6. If the score is at least 70, return OFFICER_REVIEW.
-7. Otherwise return NORMAL_MONITORING.
-8. Return the score, occupancy percentage and a human-readable reason.
-
-**Prototype formula:** priority score = 0.6 × occupancy percentage + 0.4 × waiting pressure. The weights and threshold are demonstration assumptions, not calibrated transport-planning standards.
+1. Receive the four approach counts.
+2. Confirm that all four approach names are present.
+3. Validate that every count is an integer between 0 and 100.
+4. Find the highest queue count.
+5. Select the first approach with that count in the fixed order North, South, East, West.
+6. Calculate green duration using min(10 + 2 × highest_queue, 50).
+7. Return the selected approach, queue count, duration and explanation.
 
 ### Prompt 5 — Flowchart Generation
 **Technique:** Format-specific prompting
 
 ~~~text
-Convert the approved SmartBus algorithm into a clear flowchart.
+Convert the approved traffic simulator algorithm into a Mermaid
+flowchart.
 
-Show:
-Start -> Read inputs -> Validate inputs -> Invalid?
-If invalid, show error and stop.
-If valid, calculate occupancy percentage and waiting pressure.
-Calculate priority score.
-Is score >= 70?
-Yes -> Officer review recommended.
-No -> Normal monitoring.
-Display result -> End.
+Include:
+Start -> Read four vehicle counts -> Validate inputs.
+If invalid, display an error and stop.
+If valid, find the maximum queue.
+Select the first matching approach in North, South, East, West order.
+Calculate green_seconds = min(10 + 2 * maximum_queue, 50).
+Display selected approach, queue count and green duration.
+End.
 
-Use standard flowchart decisions and do not add steps
-that are absent from the approved algorithm.
-Return Mermaid flowchart syntax.
+Do not add functionality that is not in the approved algorithm.
+Return only valid Mermaid flowchart syntax.
 ~~~
 
-**Stage output — algorithm flowchart:**
+**Reviewed stage output — flowchart:**
 
 ~~~mermaid
 flowchart TD
- A([Start]) --> B[/Read route and passenger data/]
- B --> C{Inputs valid?}
- C -->|No| D["Return validation error"]
+ A([Start]) --> B[/Read N S E W vehicle counts/]
+ B --> C{"All counts valid?"}
+ C -->|No| D["Display validation error"]
  D --> Z([End])
- C -->|Yes| E["Calculate occupancy percentage"]
- E --> F["Calculate waiting pressure"]
- F --> G["Calculate priority score"]
- G --> H{Score >= 70?}
- H -->|Yes| I["Officer review recommended"]
- H -->|No| J["Normal monitoring"]
- I --> K["Display score and reason"]
- J --> K
- K --> Z
+ C -->|Yes| E["Find maximum queue"]
+ E --> F["Select first matching approach in tie order"]
+ F --> G["Calculate min(10 + 2 x max queue, 50)"]
+ G --> H["Display approach, queue and green duration"]
+ H --> Z
 ~~~
 
 ### Prompt 6 — Python Code Generation
@@ -277,226 +264,235 @@ flowchart TD
 ~~~text
 Act as a Python developer.
 
-Implement the approved SmartBus algorithm from Prompt 4.
+Implement the approved traffic signal algorithm.
 
 Requirements:
-- Use Python 3.
-- Create a function named analyse_route().
-- Inputs: route_id, waiting_passengers, current_occupancy, bus_capacity.
-- Validate all input rules from the algorithm.
-- Calculate occupancy percentage, waiting pressure and priority score.
-- Return a dictionary containing calculations, recommendation and reason.
-- Do not use external packages.
-- Do not connect to live transport systems.
-- Include a small runnable example.
-- Keep code readable and add useful comments.
-
-Do not change the approved formula or threshold.
+- Use Python 3 and no external packages.
+- Create a function named recommend_signal(vehicle_counts).
+- vehicle_counts is a dictionary with exactly these keys:
+  North, South, East and West.
+- Validate that all values are integers from 0 to 100.
+- Reject missing or extra keys.
+- Select the largest queue using tie order North, South, East, West.
+- Calculate green_seconds = min(10 + 2 * highest_queue, 50).
+- Return a dictionary with selected_approach, vehicle_count,
+  green_seconds and reason.
+- Include a runnable example.
+- Do not connect to real traffic lights or external services.
+- Do not change the approved algorithm.
 ~~~
 
-**Stage output:** The runnable prototype is saved at [src/smartbus_optimizer.py](src/smartbus_optimizer.py).
+**Reviewed stage output:** The runnable Python implementation is stored in [src/smart_traffic_controller.py](src/smart_traffic_controller.py).
 
 ### Prompt 7 — Testing and Validation
-**Technique:** Test-case generation / verification prompting
+**Technique:** Test-case generation and verification prompting
 
 ~~~text
-Review the SmartBus Python prototype and approved requirements.
+Review the approved requirements and Python implementation.
 
-Create tests for:
-1. Low waiting demand and low occupancy.
-2. High occupancy.
-3. High waiting passenger count.
-4. Score exactly at the decision threshold.
-5. Empty route ID.
-6. Negative waiting count.
-7. Occupancy greater than bus capacity.
-8. Zero bus capacity.
-9. Decimal or text values where integers are required.
+Prepare tests for:
+1. One approach has the largest queue.
+2. All four queues are equal.
+3. All queues are zero.
+4. Maximum queue reaches the 50-second cap.
+5. A count is negative.
+6. A count is greater than 100.
+7. A count is a decimal.
+8. An approach key is missing.
+9. An unexpected approach key is supplied.
 
-For each case, specify input, expected behaviour and reason.
-Then compare expected behaviour with actual program output.
-Do not claim a test passed unless it has been executed.
+For every case, state input and expected behaviour.
+Run the tests if execution is available.
+Do not claim a test passed unless it was executed.
 ~~~
 
-**Stage output:** Test cases are saved in [tests/test_smartbus_optimizer.py](tests/test_smartbus_optimizer.py). Run them locally using the command in Section 10.
+**Reviewed stage output:** Unit tests are stored in [tests/test_smart_traffic_controller.py](tests/test_smart_traffic_controller.py). The test guide is in [docs/testing.md](docs/testing.md).
 
 ### Prompt 8 — Documentation
 **Technique:** Documentation-generation prompting
 
 ~~~text
-Prepare undergraduate project documentation for SmartBus
-using the approved outputs from the previous prompt chain.
+Prepare undergraduate mini-project documentation using the
+approved outputs from the previous seven stages.
 
 Include:
-1. Abstract
-2. Problem statement
-3. Objectives
-4. Scope and limitations
-5. Functional and non-functional requirements
-6. System architecture
-7. Algorithm and flowchart
-8. Python implementation overview
-9. Test cases and actual test results
-10. Conclusion and future enhancements
+1. Abstract.
+2. Problem statement.
+3. Aim and objectives.
+4. Scope and limitations.
+5. Functional and non-functional requirements.
+6. System architecture.
+7. Algorithm and flowchart.
+8. Python implementation overview.
+9. Test cases and actual test results.
+10. Conclusion and future enhancements.
 
-Use only the project artefacts and executed test results supplied.
-Do not invent deployment, real-time integration, accuracy metrics,
-user studies or successful field trials.
+Use only the approved project details and verified test results.
+Do not claim real-world deployment, live sensor integration,
+traffic reduction percentages or field testing.
 Write in clear academic English.
 ~~~
 
-**Stage output:** This README provides the experiment documentation. Additional design notes are in [docs/architecture.md](docs/architecture.md) and [docs/testing.md](docs/testing.md).
+**Reviewed stage output:** This README and the supporting files document the design, implementation and testing plan.
 
-## 9. Python Prototype
+## 9. Python Prototype — Sample Input and Output
 
-The prototype uses synthetic route data.
+**Sample input:**
 
-| Field | Example value |
+| Approach | Waiting vehicles |
 |---|---:|
-| Route ID | R12 |
-| Waiting passengers | 35 |
-| Current occupancy | 42 |
-| Bus capacity | 50 |
+| North | 12 |
+| South | 25 |
+| East | 8 |
+| West | 16 |
 
-**Expected calculation:**
-- Occupancy percentage = 42 / 50 × 100 = 84%
-- Waiting pressure = min(35 / 40, 1) × 100 = 87.5%
-- Priority score = 0.6 × 84 + 0.4 × 87.5 = **85.4**
-- Recommendation = **OFFICER_REVIEW**
+**Calculation:**
+- Highest queue = 25 vehicles.
+- Selected approach = South.
+- Green duration = min(10 + 2 × 25, 50) = 50 seconds.
 
-This is a calculation from the prototype formula, not a real-world dispatch decision.
+**Expected output:**
+
+~~~text
+Selected approach : South
+Waiting vehicles  : 25
+Suggested green   : 50 seconds
+Reason            : South has the largest waiting queue.
+~~~
+
+This is an illustrative calculation using the specified rule. It is not a live traffic measurement or a proven congestion-reduction result.
 
 ### Run the prototype
 
 ~~~bash
-python src/smartbus_optimizer.py
+python src/smart_traffic_controller.py
 ~~~
 
-### Run the tests
+### Run the unit tests
 
 ~~~bash
 python -m unittest discover -s tests -v
 ~~~
 
-## 10. Prompt Comparison Experiment
+## 10. Prompt Chaining Evaluation
 
-The original experiment asks students to compare a naïve prompt with improved prompts and analyse quality, accuracy and depth. Use the same engineering problem and same AI tool for a fair comparison.
+### Comparison approach
 
-### Comparison method
+To evaluate prompt chaining, compare the baseline prompt with the staged prompts using the same AI tool and the same project scenario.
 
-1. Start a fresh conversation in the selected AI tool.
-2. Submit the base prompt from Section 7 and save the complete output.
-3. Submit each improved prompt from Section 8 in a separate fresh conversation, or preserve the chain context when testing prompt chaining.
-4. Record the tool name, date, prompt and unedited response.
-5. Score each response using the same rubric.
-6. Compare the naïve prompt with the final chained result.
-
-### Data collection table
-
-| Run | Prompt version | Quality (1–5) | Accuracy (1–5) | Depth (1–5) | Feasibility (1–5) | Evidence / observation |
-|---|---|---:|---:|---:|---:|---|
-| 1 | Naïve base prompt | Not tested | Not tested | Not tested | Not tested | Capture actual AI response |
-| 2 | Problem + requirements | Not tested | Not tested | Not tested | Not tested | Capture actual AI response |
-| 3 | Architecture + algorithm | Not tested | Not tested | Not tested | Not tested | Capture actual AI response |
-| 4 | Full prompt chain | Not tested | Not tested | Not tested | Not tested | Capture actual AI response |
-| 5 | Refined final prompt | Not tested | Not tested | Not tested | Not tested | Capture actual AI response |
-
-These are empirical AI-tool measurements. No fabricated scores or AI outputs are presented as if they were actually collected. Fill them after running the prompts in your chosen AI tool.
+1. Submit the baseline prompt in a fresh conversation.
+2. Save its complete response.
+3. Run the eight prompts sequentially, passing reviewed outputs forward.
+4. Save the final architecture, algorithm, flowchart, code and documentation.
+5. Compare the baseline and chained outputs using the rubric below.
 
 ### Evaluation rubric
 
-| Score | Interpretation |
+| Score | Description |
 |---:|---|
-| 1 | Incorrect, irrelevant or unusable |
-| 2 | Major gaps; requires substantial correction |
-| 3 | Partly correct; important details are missing |
-| 4 | Mostly correct, useful and sufficiently detailed |
-| 5 | Correct, complete, well-justified and usable for the stated prototype |
+| 1 | Incorrect or not relevant |
+| 2 | Major information missing |
+| 3 | Partially correct; needs improvement |
+| 4 | Mostly correct and useful |
+| 5 | Complete, consistent and technically appropriate |
 
-For feasibility, check whether the solution can be implemented with the stated tools, time and data. For accuracy, compare formulas and requirements against the approved project specification.
+### Data collection table
 
-## 11. Engineering Validation
+| Evaluation criterion | Baseline prompt | Chained prompts |
+|---|---|---|
+| Problem clarity | Broad request; details may be missing | Problem and scope defined in Prompt 1 |
+| Requirements | Not explicitly requested | FRs, NFRs and acceptance criteria in Prompt 2 |
+| Architecture | Not explicitly requested | Modules and data flow in Prompt 3 |
+| Algorithm | No fixed decision rule | Formula and tie rule in Prompt 4 |
+| Implementation | May vary in structure | Python function constrained by Prompt 6 |
+| Testing | Not specified | Normal, boundary and invalid cases in Prompt 7 |
+| Documentation | General explanation | Structured project report in Prompt 8 |
 
-- Formula calculations match hand calculations.
-- Invalid inputs are rejected with clear errors.
-- The same input always produces the same output.
-- The recommendation includes an explanation.
-- The threshold and weights are labelled as prototype assumptions.
-- No live data, hardware integration or field deployment is claimed.
-- A human officer remains responsible for any operational decision.
+**Interpretation:** The chained approach gives more control over scope and consistency because each stage has a defined deliverable. Record actual AI-tool responses and scores if your instructor requires measured cross-tool results; do not present illustrative comparisons as experimental measurements.
 
-### Prototype limitations
+## 11. Validation and Limitations
 
-- Uses synthetic, manually supplied data.
-- Does not predict future passenger demand.
-- Does not optimise bus schedules or vehicle routes.
-- Does not connect to GPS, automatic passenger counters or a live MTC database.
-- Priority weights and threshold require calibration with real operational data before practical use.
+### Validation checklist
 
-## 12. Observations and Analysis
+- Four approach values are required.
+- Only integer counts from 0 to 100 are accepted.
+- Missing and unexpected keys are rejected.
+- Ties follow the documented fixed order.
+- Green duration never exceeds 50 seconds.
+- The same input produces the same recommendation.
+- The output explains why an approach was selected.
 
-Expected learning outcomes from this prompt-chain design:
+### Limitations
 
-1. A broad prompt may produce a high-level concept but omit implementable requirements.
-2. Requirement-focused prompts make inputs, outputs and validation rules explicit.
-3. Architecture and algorithm prompts turn requirements into a traceable design.
-4. Code-generation prompts are more constrained when they use an approved algorithm.
-5. Testing prompts help identify invalid inputs and boundary conditions.
-6. Documentation prompts consolidate the project when they use verified artefacts and actual test results.
+- Uses manually entered or synthetic counts.
+- Does not use cameras, sensors or computer vision.
+- Does not consider pedestrians, emergency vehicles, turning lanes or traffic rules.
+- Does not model vehicle arrival rates or queue dissipation.
+- Does not communicate with physical traffic lights.
+- The timing formula is a simple educational rule, not an optimised or safety-certified traffic-control strategy.
 
-**Actual observation:** Complete this subsection after comparing saved AI responses. Mention specific differences from collected outputs rather than assuming every improved prompt performs better.
+### Future enhancements
 
-## 13. Final Selected Prompt
+- Add simulated sensor input.
+- Create a graphical intersection dashboard.
+- Visualise queue sizes using charts.
+- Add pedestrian crossing phases and emergency-vehicle priority in a safe simulation.
+- Explore machine-learning models using a properly collected and labelled dataset.
+
+## 12. Observations
+
+The prompt chain separates a complex engineering task into manageable stages. The problem-definition prompt establishes scope, the requirements prompt makes expected behaviour explicit, and the architecture and algorithm prompts convert those requirements into a design. The code-generation prompt can then follow a stable specification, while testing and documentation prompts complete the development workflow.
+
+Complete the observation with the actual responses from the AI tool used in your class. Note any corrections made between stages.
+
+## 13. Final Combined Prompt
+
+The following prompt summarises the complete workflow. For the actual prompt-chaining exercise, the eight individual prompts above should still be run sequentially.
 
 ~~~text
-Act as a systems engineer and Python developer assisting with
-an undergraduate SmartBus demand-analysis prototype.
+Act as an engineering analyst and Python developer.
 
-Problem:
-Help a transport officer identify routes that may need review
-for additional bus capacity using waiting passengers,
-current bus occupancy and bus capacity.
+Develop an undergraduate project titled:
+AI-Assisted Smart Traffic Signal Timing Simulator.
+
+The simulator represents a four-way intersection with North,
+South, East and West approaches. It receives manually supplied
+vehicle queue counts and recommends the next approach and
+suggested green duration.
 
 Work through these stages in order:
-1. Define the problem and scope.
-2. List functional and non-functional requirements.
-3. Design a modular architecture.
-4. Define input validation and a deterministic algorithm.
-5. Produce a Mermaid flowchart.
-6. Implement the approved algorithm in Python 3.
-7. Create and execute unit tests for normal, boundary and
-   invalid inputs.
-8. Prepare technical documentation.
+1. Problem definition.
+2. Requirement analysis.
+3. System architecture.
+4. Algorithm design.
+5. Mermaid flowchart.
+6. Python 3 implementation.
+7. Unit testing.
+8. Technical documentation.
 
-Prototype rules:
-occupancy_percent = current_occupancy / bus_capacity * 100
-waiting_pressure = min(waiting_passengers / 40, 1) * 100
-priority_score = 0.6 * occupancy_percent + 0.4 * waiting_pressure
+Approved rules:
+- Accept exactly North, South, East and West.
+- Each vehicle count must be an integer from 0 to 100.
+- Select the largest queue.
+- Resolve ties in North, South, East, West order.
+- green_seconds = min(10 + 2 * highest_queue, 50).
+- Return selected approach, queue count, duration and reason.
 
-If priority_score >= 70, recommend OFFICER_REVIEW.
-Otherwise recommend NORMAL_MONITORING.
-
-Constraints:
-- Use synthetic data only.
-- Do not claim live GPS, ticketing or passenger-counter access.
-- Do not dispatch a real bus or replace a timetable.
-- Keep the officer as the final decision-maker.
-- Explain assumptions and limitations.
-- Do not claim tests passed until they have been run.
-- Keep every stage consistent with the previously approved stage.
-- If a later stage reveals a design error, identify the affected
-  earlier stage and propose a correction.
-
-Return each stage with a heading and review checklist.
+Keep every stage consistent with the previous approved stage.
+Explain assumptions and limitations.
+If a defect is found, identify the stage that must be corrected.
+Do not claim real sensor integration, real traffic control,
+field deployment or measured congestion reduction.
+Do not claim tests passed unless they were executed.
 ~~~
 
 ## 14. Conclusion
 
-This experiment demonstrates prompt chaining through the SmartBus engineering scenario. A broad public-transport problem is decomposed into problem definition, requirements, architecture, algorithm, flowchart, Python implementation, testing and documentation. Each prompt uses the reviewed output of the previous stage, creating a traceable workflow from problem understanding to a testable prototype. The experiment also highlights the need to validate AI-generated engineering artefacts instead of accepting them without verification.
+This experiment demonstrates prompt chaining through an intelligent transportation engineering scenario. The traffic signal simulator is divided into problem definition, requirement analysis, architecture, algorithm, flowchart, Python implementation, testing and documentation. The reviewed output of each stage provides context for the next stage, making the engineering workflow more structured and traceable. The experiment also shows why AI-generated designs and code must be validated before they are accepted.
 
 ## 15. Result
 
-A connected prompt chain was designed for the SmartBus demand-analysis prototype. The repository includes stage-wise prompts, a defined algorithm, a Mermaid flowchart, Python source code, unit tests and documentation. The AI-tool comparison table is prepared for actual response collection and scoring.
+A complete eight-stage prompt chain was designed for the AI-Assisted Smart Traffic Signal Timing Simulator. The repository contains the stage-wise prompts, architecture, algorithm, flowchart, Python prototype, unit tests, evaluation rubric and documentation. The prototype is intended for educational simulation only.
 
 ---
 
