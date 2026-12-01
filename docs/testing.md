@@ -1,24 +1,29 @@
-# SmartBus Prototype — Testing Notes
+# Smart Traffic Signal Simulator — Testing Guide
 
-## Run
+## Run the prototype
 From the repository root:
+```bash
+python src/smart_traffic_controller.py
+```
 
+## Run unit tests
+From the repository root:
 ```bash
 python -m unittest discover -s tests -v
 ```
 
 ## Test coverage
-| Test | Input / condition | Expected behaviour |
-|---|---|---|
-| Low demand | 2 waiting, 5 occupied, capacity 50 | NORMAL_MONITORING |
-| High occupancy | 45 occupied, capacity 50 | OFFICER_REVIEW |
-| High waiting count | 80 waiting | Waiting pressure capped at 100 |
-| Threshold boundary | 10 waiting, 50 occupied, capacity 50 | Score exactly 70; OFFICER_REVIEW |
-| Blank route | Whitespace route ID | ValueError |
-| Negative waiting | -1 waiting | ValueError |
-| Occupancy over capacity | 51 occupied, capacity 50 | ValueError |
-| Zero capacity | Capacity 0 | ValueError |
-| Decimal/text count | 2.5 or "two" | TypeError |
-| Negative occupancy | -1 occupied | ValueError |
+| Test case | Expected result |
+|---|---|
+| One approach has largest queue | That approach is selected |
+| All queues equal | North selected by fixed tie order |
+| All queues zero | North selected, 10 seconds |
+| Queue count 100 | Green time capped at 50 seconds |
+| Negative count | ValueError |
+| Count greater than 100 | ValueError |
+| Decimal count | TypeError |
+| Missing approach | ValueError |
+| Unexpected approach | ValueError |
+| Text count | TypeError |
 
-The tests are included in the repository. Only report them as passed after executing the command in your own environment.
+The test cases are included in the repository. Report them as passed only after running the command and checking the test output.
