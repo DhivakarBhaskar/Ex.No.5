@@ -1,31 +1,30 @@
-# SmartBus Prototype — Architecture Notes
+# Smart Traffic Signal Simulator — Architecture
 
 ## Purpose
-This document describes the small, deterministic prototype used in Experiment 05. It analyses manually supplied or synthetic route demand and returns a recommendation for a human officer to review.
+An educational Python simulator that recommends which of four intersection approaches should receive the next green signal based on manually supplied vehicle queue counts.
 
 ## Data flow
-1. A caller supplies route ID, waiting passenger count, current occupancy and bus capacity.
-2. Input validation checks required types and allowed ranges.
-3. The analysis calculates occupancy percentage and waiting pressure.
-4. A weighted priority score is calculated.
-5. The recommendation module returns OFFICER_REVIEW or NORMAL_MONITORING with an explanation.
+1. Input receives counts for North, South, East and West.
+2. Validation checks exact keys, integer types and the 0–100 range.
+3. Queue analysis identifies the largest count.
+4. Tie handling uses the fixed order North, South, East, West.
+5. Timing calculation applies the documented green-time formula.
+6. Output returns the selected approach, count, duration and reason.
 
-## Components
-| Component | Responsibility |
+## Modules
+| Module | Responsibility |
 |---|---|
-| Input | Receive route-level values |
-| Validation | Reject blank IDs, non-integer counts, negative counts, zero capacity and occupancy above capacity |
-| Analysis | Calculate occupancy percentage and waiting pressure |
-| Scoring | Apply the documented weighted formula |
-| Recommendation | Compare score with the demonstration threshold |
-| Human review | Officer makes any operational decision |
+| Input | Accept four approach queue counts |
+| Validation | Reject missing/extra keys and invalid values |
+| Queue analysis | Find the maximum count |
+| Tie handling | Select first matching approach in fixed order |
+| Timing | Calculate suggested green duration |
+| Output | Display a readable recommendation |
 
-## Formula
-- occupancy_percent = current_occupancy / bus_capacity × 100
-- waiting_pressure = min(waiting_passengers / 40, 1) × 100
-- priority_score = 0.6 × occupancy_percent + 0.4 × waiting_pressure
+## Decision formula
+`green_seconds = min(10 + 2 * highest_queue, 50)`
 
-The weights and threshold are teaching/demo assumptions. They are not validated transport-planning standards and must not be used for live dispatch without calibration, operational review and safety assessment.
+The minimum duration is 10 seconds because a zero queue produces 10 seconds. The maximum is capped at 50 seconds.
 
-## Scope boundaries
-The prototype has no live GPS, ticketing, passenger-counter, MTC database, mobile app or dispatch integration. It is not a demand forecast or timetable optimiser.
+## Safety and scope
+This project uses synthetic or manually entered values. It does not connect to cameras, road sensors, live traffic systems or physical signal controllers. It does not model pedestrian phases, emergency vehicles, turning movements or traffic safety constraints. The formula is an educational demonstration, not a validated signal-timing standard.
